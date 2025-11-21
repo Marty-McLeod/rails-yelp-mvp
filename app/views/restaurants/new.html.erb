@@ -1,0 +1,16 @@
+<div class="container">    
+    <div class="mx-auto col-6">
+        <h1 class="mt-3">Add a restaurant listing</h1>
+        
+        <%= simple_form_for @restaurant do |r| %>
+            <%= r.input :name %>
+            <%= r.input :address %>
+            <%= r.input :phone_number %>
+            <%= r.input :category, collection: Restaurant::CATEGORIES %>
+            <% if @restaurant.new_record? %>
+                <%= r.submit class: "btn btn-primary my-3" %>
+            <% end %>
+        <% end %>
+        <p class="mt-3"><%= link_to "<< Back", restaurants_path, class: "text-decoration-none" %></p>
+    </div>
+</div>

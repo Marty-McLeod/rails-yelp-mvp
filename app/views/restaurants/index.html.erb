@@ -1,0 +1,17 @@
+<div class="container">
+    <div class="mx-auto">
+        <h1 class="mt-3">Restaurant Listings</h1>
+
+        <% @restaurants.each do |r| %>
+            <div class="card col-8 my-3 text-bg-light">
+                <div class="card-header"><h3><%= r.name %></h3></div>
+                <div class="card-body pb-2">
+                    <p><%= r.address %></p>
+                    <p><strong>Phone:</strong><%= r.phone_number %></p>
+                    <p><strong>Category:</strong> <%= r.category %></p>
+                    <%= link_to "#{r.name} details", restaurant_path(r.id) %>
+                </div>
+            </div>
+        <% end %>
+    </div>
+</div>

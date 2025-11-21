@@ -7,4 +7,19 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  # root "restaurants#index"
+
+  # get "restaurants", to: "restaurants#index"
+
+  resources :restaurants do
+    resources :reviews, only: [:create]
+  end
+  
+  # get "restaurants/new", to: "restaurants#create"
+  # post "restaurants", to: "restaurants#index"
+
+  # get "restaurants/:id", to: "restaurants#show"
+
+  # get "restaurants/:id/reviews/new", to: "reviews#new"
+  # post "restaurants/:id/reviews", to: "reviews#create"
 end
